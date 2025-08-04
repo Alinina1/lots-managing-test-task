@@ -21,6 +21,7 @@ class LotController extends Controller
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'status' => 'required|in:active,finished',
+            'image' => 'required|url|max:2048',
         ]);
 
         $lot = Lot::query()->create($validated);
@@ -39,6 +40,7 @@ class LotController extends Controller
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'status' => 'required|in:active,finished',
+            'image' => 'required|url|max:2048',
         ]);
 
         $lot->update($validated);
@@ -55,5 +57,22 @@ class LotController extends Controller
         $lot->delete();
 
         return response()->json(['success' => true]);
+    }
+
+    public function show($id): \Illuminate\Http\JsonResponse
+    {
+        $lot = Lot::find($id);
+
+        if (!$lot) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Лот не найден',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $lot,
+        ]);
     }
 }

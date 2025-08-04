@@ -20,6 +20,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get('/lots', [LotController::class, 'index']);
+Route::get('/lots/{id}', [LotController::class, 'show']);
 Route::post('/lots', [LotController::class, 'store']);
 Route::put('/lots/{id}', [LotController::class, 'update']);
 Route::delete('/lots/{id}', [LotController::class, 'destroy']);

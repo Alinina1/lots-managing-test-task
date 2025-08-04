@@ -4,13 +4,13 @@ export function renderLotCard(lot) {
 
     return `
         <div class="col-12 col-md-4 mb-4">
-            <div class="card h-100" data-id="${lot.id}">
-                <img src="${lot.image}" class="card-img-top img-fluid" alt="${lot.name}">
+            <div class="card h-100 d-flex flex-column" data-id="${lot.id}">
+                <img src="${lot.image}" class="card-img-top" alt="${lot.name}" style="height: 200px; object-fit: cover;">
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${lot.name}</h5>
 
                     <p class="mb-1">
-                        <strong>Цена:</strong> ${lot.price} ₽
+                        <strong>Цена:</strong> ${lot.price} у.е.
                     </p>
 
                     <span class="badge bg-${statusColor} align-self-start mb-3">${statusLabel}</span>
