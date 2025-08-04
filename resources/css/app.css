@@ -1,0 +1,8 @@
+body {
+    background-color: rgb(229 231 235 / 1) !important;
+}
+
+.toast {
+    min-width: 250px;
+    opacity: 0.95;
+}
